@@ -106,7 +106,10 @@ def main():
                 landmark_list = calc_landmark_list(debug_image, hand_landmarks)
 
                 pre_processed = pre_process_landmark(landmark_list)
-                logging_csv(number, mode, pre_processed)
+                if mode == 1 and 0 <= number <= 9:
+                    logging_csv(number, mode, pre_processed)
+                    print(f"Logged gesture for number {number}")
+                    number = -1
 
         # == CLASSIFICATION ==
                 hand_sign_id = keypoint_classifier(pre_processed)
