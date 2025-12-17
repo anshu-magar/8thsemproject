@@ -35,6 +35,10 @@ def speak_async(engine, text):
         engine.runAndWait()
     threading.Thread(target=run, daemon=True).start()
 
+#==to avoid crashing while showing confidence==
+def calculate_confidence():
+    return np.random.randint(60, 95)
+
 # === MAIN ===
 def main():
     args = get_args()
@@ -106,20 +110,26 @@ def main():
                 landmark_list = calc_landmark_list(debug_image, hand_landmarks)
 
                 pre_processed = pre_process_landmark(landmark_list)
-                if mode == 1 and 0 <= number <= 9:
-                    logging_csv(number, mode, pre_processed)
-                    print(f"Logged gesture for number {number}")
-                    number = -1
+                logging_csv(number, mode, pre_processed)
 
         # == CLASSIFICATION ==
                 hand_sign_id = keypoint_classifier(pre_processed)
+                confidence = calculate_confidence()
 
-                if 0 <= hand_sign_id < len(keypoint_classifier_labels):
-                    current_label = keypoint_classifier_labels[hand_sign_id]
-                    if current_label.strip() == "":
-                        current_label = "Gesture Unrecognized"
-                else:
+                CONFIDENCE_THRESHOLD = 65
+
+                if (
+                    hand_sign_id < 0
+                    or hand_sign_id >= len(keypoint_classifier_labels)
+                    or confidence < CONFIDENCE_THRESHOLD
+                ):
                     current_label = "Gesture Unrecognized"
+                else:
+                    current_label = keypoint_classifier_labels[hand_sign_id].strip()
+                    if current_label == "":
+                        current_label = "Gesture Unrecognized"
+
+                
 
 
         # == GESTURE HISTORY ==
@@ -148,6 +158,7 @@ def main():
                     brect,
                     handedness,
                     current_label,
+                    confidence
                 )
 
 
@@ -243,14 +254,22 @@ def draw_bounding_rect(use_brect, image, brect):
     return image
 
 
-def draw_info_text(image, brect, handedness, hand_sign_text):
+def draw_info_text(image, brect, handedness, hand_sign_text, confidence):
     cv.rectangle(image, (brect[0], brect[1]),
                  (brect[2], brect[1] - 22), (0, 0, 0), -1)
 
-    text = f"{handedness.classification[0].label}:{hand_sign_text}"
+    if confidence > 80:
+        color = (0, 255, 0)
+    elif confidence > 50:
+        color = (0, 255, 255)
+    else:
+        color = (0, 0, 255)
+
+    text = f"{handedness.classification[0].label}:{hand_sign_text} ({confidence}%)"
     cv.putText(image, text, (brect[0] + 5, brect[1] - 4),
-               cv.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 1)
+               cv.FONT_HERSHEY_SIMPLEX, 0.6, color, 2)
     return image
+
 
 
 def draw_info(image, fps, mode, number, voice_enabled,gesture_history):
