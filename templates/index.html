@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Signify - AI Hand Gestures Recognition</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="container">
+        <nav class="nav">
+          <a href="#home" class="logo">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Signify logo" class="logo-mark" />
+          </a>
+          <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how-it-works">How it works</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-hands">
+          <div class="hand">
+            <img
+              src="{{ url_for('static', filename='images/gestures/hand-1.png') }}"
+              alt="Gesture illustration 1"
+            />
+          </div>
+          <div class="hand">
+            <img
+              src="{{ url_for('static', filename='images/gestures/hand-2.png') }}"
+              alt="Gesture illustration 2"
+            />
+          </div>
+          <div class="hand">
+            <img
+              src="{{ url_for('static', filename='images/gestures/hand-3.png') }}"
+              alt="Gesture illustration 3"
+            />
+          </div>
+          <div class="hand">
+            <img
+              src="{{ url_for('static', filename='images/gestures/image-4.png') }}"
+              alt="Gesture illustration 4"
+            />
+          </div>
+        </div>
+        <h1 class="hero-title">
+          <span class="highlight">AI Hand Gestures</span><br />
+          Recognize gestures instantly
+        </h1>
+        <p class="hero-subtitle">
+          Signify uses advanced AI to recognize sign language and hand gestures
+          in real-time, making communication accessible for everyone.
+        </p>
+        <div class="hero-buttons">
+            <a href="/start" class="btn btn-primary">Try it now →</a>
+          <a href="#how-it-works" class="btn btn-secondary">Learn more →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Info Dialog -->
+    <div class="project-dialog" id="projectDialog" aria-hidden="true">
+      <div class="dialog-overlay"></div>
+      <div
+        class="dialog-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="dialogTitle"
+      >
+        <button class="dialog-close" aria-label="Close dialog">&times;</button>
+        <div class="dialog-logo">
+          <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Signify logo" />
+        </div>
+        <div class="dialog-content">
+          <p class="dialog-title" id="dialogTitle">Signify by Anshu & Rajesh</p>
+          <p class="dialog-subtitle">BCA 8th Semester Project</p>
+          <div class="dialog-icon">
+            <img src="{{ url_for('static', filename='images/camera.png') }}" alt="Camera illustration" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+      <div class="container">
+        <span class="section-label">Features</span>
+        <h2 class="section-title">
+          What makes sign language<br />recognition work
+        </h2>
+        <p class="section-subtitle">
+          Our AI-powered system uses computer vision and machine learning to
+          accurately recognize hand gestures and translate them into text or
+          speech.
+        </p>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-image">
+              <img
+                src="{{ url_for('static', filename='images/image-1.png') }}"
+                alt="Real-time detection illustration"
+              />
+            </div>
+            <h3>Real-time detection</h3>
+            <p>
+              Instant recognition of hand gestures with minimal latency for
+              seamless communication.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-image">
+              <img
+                src="{{ url_for('static', filename='images/hand.jpeg') }}"
+                alt="hand support illustration"
+              />
+            </div>
+            <h3>Hand Gesture Display</h3>
+            <p>
+              Recognize gestures from hand for sign
+              language.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-image">
+              <img
+                src="{{ url_for('static', filename='images/image-3.png') }}"
+                alt="Voice output ready illustration"
+              />
+            </div>
+            <h3>Voice output ready</h3>
+            <p>
+              Convert recognized gestures to speech instantly for better
+              accessibility.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it Works Section -->
+    <section class="how-it-works" id="how-it-works">
+      <div class="container">
+        <!-- Step 1 -->
+        <div class="step step-white">
+          <div class="step-content">
+            <span class="step-label">01. Position</span>
+            <h2 class="step-title">
+              Hold your hand in<br />front of the camera
+            </h2>
+            <p class="step-description">
+              Position your hand within the camera frame. Our system will
+              automatically detect and track your hand movements in real-time.
+            </p>
+          
+          </div>
+          <div class="step-image">
+            <div class="image-placeholder">
+              <img
+                src="{{ url_for('static', filename='images/image-4.png') }}"
+                alt="Hand positioning in front of camera"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step step-blue">
+          <div class="step-content">
+            <span class="step-label light">02. System begins</span>
+            <h2 class="step-title">
+              AI processes your<br />hand movement<br />instantly
+            </h2>
+            <p class="step-description">
+              Our advanced neural network analyzes your hand position, finger
+              placement, and movement patterns to identify the gesture you're
+              making.
+            </p>
+
+          </div>
+          <div class="step-image">
+            <div class="image-placeholder light">
+              <img
+                src="{{ url_for('static', filename='images/image-5.png') }}"
+                alt="AI processing a hand gesture illustration"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step step-white reversed">
+          <div class="step-content">
+            <span class="step-label">03. Get Result</span>
+            <h2 class="step-title">
+              The meaning is<br />spoken to you<br />immediately
+            </h2>
+            <p class="step-description">
+              Once the gesture is recognized, the system instantly converts it
+              to text and can speak it aloud, enabling seamless communication.
+            </p>
+
+          </div>
+          <div class="step-image">
+            <div class="image-placeholder">
+              <img
+                src="{{ url_for('static', filename='images/image-6.png') }}"
+                alt="Spoken translation result illustration"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="test">
+    <div class="container">
+        
+        <h2 class="section-title">Test the system now</h2>
+        <p class="section-subtitle">
+        Experience the power of AI-powered sign language recognition firsthand.
+        No signup required.
+        </p>
+
+        <!-- LIVE CAMERA FEED -->
+        <div class="camera-preview">
+        <img
+            src="{{ url_for('static', filename='images/camera.png') }}"
+            alt="Live camera feed"
+        />
+        </div>
+    </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <a href="#" class="logo">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Signify logo" class="logo-mark" />
+          </a>
+          <p class="footer-text">
+            Signify by Anshu and Rajesh
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
